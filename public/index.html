@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>종목 리포트 수신함</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📈 종목 리포트 수신함</h1>
+    <div id="user-box" class="user-box hidden">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost">로그아웃</button>
+    </div>
+  </header>
+
+  <!-- 로그인 / 회원가입 -->
+  <main id="auth-view" class="container narrow">
+    <section class="card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active">로그인</button>
+        <button id="tab-register" class="tab">회원가입</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>아이디 (ID)
+          <input name="username" autocomplete="username" required />
+        </label>
+        <label>비밀번호 (PW)
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">로그인</button>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label>아이디 (ID)
+          <input name="username" autocomplete="username" required
+                 pattern="[A-Za-z0-9_.\-]{3,30}"
+                 title="3~30자의 영문/숫자/._- 만 사용" />
+        </label>
+        <label>비밀번호 (PW)
+          <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <label>표시 이름 (선택)
+          <input name="displayName" placeholder="예: 홍길동 팀장" />
+        </label>
+        <button type="submit" class="btn btn-primary">가입하고 시작하기</button>
+      </form>
+
+      <p id="auth-error" class="error hidden"></p>
+    </section>
+  </main>
+
+  <!-- 리포트 입력 + 이력 -->
+  <main id="app-view" class="container hidden">
+    <section class="card">
+      <h2>간이 종목 리포트 입력</h2>
+      <form id="report-form" class="form">
+        <div class="row">
+          <label>종목
+            <input name="stockName" placeholder="예: 삼성전자 (005930)" required />
+          </label>
+          <label>예상가격
+            <input name="expectedPrice" placeholder="예: 95,000원" required />
+          </label>
+        </div>
+        <label>설명
+          <textarea name="description" rows="5"
+                    placeholder="추천 근거, 목표 기간, 손절 기준 등을 자유롭게 작성하세요."></textarea>
+        </label>
+        <label>파일 첨부 <small>(최대 5개, 파일당 20MB)</small>
+          <input type="file" name="files" multiple />
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg">입력</button>
+        <p id="report-msg" class="hidden"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="history-head">
+        <h2>과거 이력</h2>
+        <div class="tabs small">
+          <button id="scope-all" class="tab active">전체</button>
+          <button id="scope-mine" class="tab">내 리포트</button>
+        </div>
+      </div>
+      <div id="history-list" class="history"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

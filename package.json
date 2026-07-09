@@ -1,0 +1,16 @@
+{
+  "name": "claude-stock-report",
+  "version": "1.0.0",
+  "description": "증권 리딩방 실무자용 간이 종목 리포트 수신 웹",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
